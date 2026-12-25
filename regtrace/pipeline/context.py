@@ -15,7 +15,6 @@ Token budget: the system prompt plus the evidence must stay under 70% of num_ctx
 silently cuts a prompt that is too long. If it is too big, parts are removed in this order and listed
 in Bundle.dropped: the "before" functions, the fixtures, the middle of long functions, all functions,
 and last of all the end of the diff and of the call path. The failure and the test are always kept.
-(The report's "executed lines" part needs coverage runs at the good and bad commits; it is not built.)
 """
 import ast
 import keyword

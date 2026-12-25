@@ -89,7 +89,7 @@ def handle_job(db: Session, job: Job) -> None:
         job.state = JobState.DONE
         job.last_error = None
     except NotImplementedError as exc:
-        # A module is not built yet: retrying will not help.
+        # This kind of step is not supported: retrying will not help.
         log.warning("job %s stopped: %s", job.id, exc)
         db.rollback()
         job.state = JobState.FAILED

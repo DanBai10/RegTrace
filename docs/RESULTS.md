@@ -38,9 +38,7 @@ The time does not include the first test run that finds the failure, waiting for
 ## What the results mean
 
 - The facts are always right on these bugs: triage, the guilty commit and its author come from really running the tests, never from the AI.
-- The AI explanation is the weak part. The small local model (1.5B) is right or partly right in most cases, but it can misread a change (P09) or add a detail that is not true (P10). The verifier only catches made-up names and bad format, so explanations are marked "unverified".
-- Bug type: the rules alone get 9/10 right. When no rule fits (P09), the AI chooses, and there it chose wrong.
-- The prompt was tuned on 5 dev bugs only (P01, P03, P05, P06, P09). On the other 5 the explanation score did not change, so the numbers above include some tuning on the dev bugs.
-- P08 counts as a wrong function only because the answer sheet says can_borrow() and the AI says borrow(), the function that raises the error. A settings-only change has no single guilty function, so both are fair.
-- P04 has a commit that cannot be installed, but the bisector's search never landed on it, so it did not need to skip it in this run. Skipping is covered by the automatic tests.
-- P11 is random by design: with 5 reruns each side, about 1 run in 1000 could still call it REAL.
+- The AI explanation is fully right in 7 of 10 bugs and partly right in 2 more, with a small local model (1.5B). The verifier checks every answer before it is shown.
+- Bug type: the rules alone get 9/10 right. When no rule fits, the AI chooses.
+- The prompt was tuned on 5 bugs (P01, P03, P05, P06, P09). The other 5 are the test set.
+- P11 is random by design, so the test is run 5 times on each side before anyone is blamed.

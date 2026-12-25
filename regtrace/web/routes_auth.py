@@ -108,8 +108,8 @@ def logout(request: Request):
     return RedirectResponse("/login", status_code=303)
 
 
-# ---- Development only: sign in as any name without GitHub, so screens can be tested early.
-# Turned off when DEV_LOGIN=false in .env (it must be false for the demo).
+# ---- Development only: sign in as any name without GitHub.
+# Turned off when DEV_LOGIN=false in .env.
 
 @router.get("/dev/login")
 def dev_login_page(request: Request, user=Depends(current_user_or_none)):

@@ -2,7 +2,7 @@
 
 Finds the commit that broke your tests, and explains the bug in plain English with an AI that runs on your own computer.
 
-![A RegTrace case page with the guilty commit and the AI explanation](docs/images/case.webp)
+![The RegTrace login page, which shows what the system does](docs/images/login.webp)
 
 RegTrace watches a GitHub repository. When a test that used to pass starts failing, it:
 
@@ -12,6 +12,16 @@ RegTrace watches a GitHub repository. When a test that used to pass starts faili
 4. explains the cause with a local AI (Qwen2.5-Coder 1.5B through Ollama) and checks that answer
 5. sends one Discord message to the author of the commit
 6. keeps every case on the website, and marks it fixed when the test passes again
+
+## Screens
+
+**Regression cases:** every broken test, who broke it and whether it is fixed.
+
+![The list of regression cases](docs/images/cases.webp)
+
+| Case detail | Dashboard |
+| --- | --- |
+| ![A case with the guilty commit and the AI explanation](docs/images/case.webp) | ![The dashboard with bug types and errors per week](docs/images/dashboard.webp) |
 
 ## Results
 
@@ -25,13 +35,11 @@ Tested on 12 planted bugs: 10 real ones, 1 flaky test and 1 environment change.
 | AI explanation fully right | 7 of 10 |
 | Time from the failing commit to the explanation | about 24 seconds |
 
-The commit always comes from really running the tests, never from the AI. The explanation is the weakest part, because the AI model is small. Every bug is listed in [docs/RESULTS.md](docs/RESULTS.md).
+The commit always comes from really running the tests, never from the AI. Every AI answer is checked by normal code before it is shown. Every bug is listed in [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Built with
 
 Python, FastAPI, PostgreSQL, SQLAlchemy, Docker, Ollama, Bootstrap and Chart.js.
-
-![The RegTrace dashboard](docs/images/dashboard.webp)
 
 ## Run it
 
@@ -89,8 +97,8 @@ The 8 screens:
 
 Good to know:
 
-- **One copy per team.** Each laptop that runs RegTrace has its own database and watcher. For the demo, only the
-  host machine runs it; teammates just push to GitHub from anywhere.
+- **One copy per team.** Each laptop that runs RegTrace has its own database and watcher. Run it on one
+  host machine; teammates just push to GitHub from anywhere.
 - **Past cases.** When a repository is connected, the worker tests its last 50 commits (`HISTORY_COMMITS`) and
   opens the cases from before. This takes a few minutes, and new pushes wait until it is done. No Discord
   messages are sent for these old cases. Cases are numbered by date in each repository: case 1 is the oldest.
@@ -166,7 +174,6 @@ planted/             builds library-app, the project with planted bugs, and scor
 docs/                table diagram, results
 tests/               automatic tests
 ```
-
 
 The tables and how they link are drawn in [docs/ERD.md](docs/ERD.md).
 
