@@ -1,0 +1,26 @@
+# Secrets: never commit these
+.env
+*.pem
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local data (cloned student repositories, SQLite test databases)
+data/
+*.db
+
+# Reports made by the planted-bug scripts
+docs/AI_RESULTS.md
+docs/BISECT_RESULTS.md
+docs/PLANTED_BUGS.md
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
